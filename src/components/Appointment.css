@@ -1,0 +1,187 @@
+.appointment-section {
+  background: linear-gradient(135deg, #002D3A 0%, #005F73 50%, #0A9396 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.appt-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 700px 400px at 0% 50%, rgba(233,196,106,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 500px 300px at 100% 50%, rgba(10,147,150,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.appt-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+.appt-info {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: all 0.7s ease;
+}
+
+.appt-info.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.appt-info .section-tag {
+  background: rgba(233,196,106,0.15);
+  border-color: rgba(233,196,106,0.35);
+  color: var(--accent);
+}
+
+.appt-info .section-tag::before { background: var(--accent); }
+
+.appt-contact-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.appt-contact-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.appt-contact-card:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(233,196,106,0.4);
+  transform: translateY(-3px);
+}
+
+.appt-contact-icon { font-size: 22px; flex-shrink: 0; }
+
+.appt-contact-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.appt-contact-value {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+}
+
+.appt-form-wrap {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 48px 40px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: translateX(40px);
+  transition: all 0.7s ease 0.15s;
+}
+
+.appt-form-wrap.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.appt-form-header {
+  margin-bottom: 32px;
+}
+
+.appt-form-header h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.appt-form-header p {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.appt-form { display: flex; flex-direction: column; gap: 16px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+.form-group label {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-mid);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-dark);
+  background: var(--off-white);
+  outline: none;
+  transition: all 0.25s ease;
+  appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-light);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(10,147,150,0.12);
+}
+
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+.appt-submit {
+  width: 100%;
+  justify-content: center;
+  padding: 16px;
+  font-size: 16px;
+  border-radius: 14px;
+  margin-top: 8px;
+}
+
+.appt-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(0,0,0,0.2);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .appt-layout { grid-template-columns: 1fr; }
+  .appt-form-wrap { padding: 32px 24px; }
+}
+
+@media (max-width: 500px) {
+  .form-row { grid-template-columns: 1fr; }
+  .appt-contact-cards { grid-template-columns: 1fr; }
+}
